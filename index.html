@@ -9,13 +9,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#efede8; --ink:#221d2b; --muted:#5f5a68; --line:#d6d2ca; --accent:#5e3c6f; --soft:#e2dfd8; --lilac:#e0d3f2; --alt:#8fa58a; --on-accent:#f8f3fa;
+  --paper:#e4ebdf; --ink:#1b2a21; --muted:#4a5d4f; --line:#a9bca0; --accent:#5b3a78; --soft:#cfdac8; --lilac:#dccdf0; --alt:#dccdf0; --on-accent:#f7f2fc;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--paper:#1d1a22;--ink:#ece8f0;--muted:#b0a9ba;--line:#3a3544;--accent:#cdb0f3;--soft:#2a2631;--lilac:#4d3b72;--alt:#52684e;--on-accent:#1d1a22}
+  :root:not([data-theme="light"]){--paper:#1b261f;--ink:#e8efe6;--muted:#aebfaa;--line:#34463a;--accent:#cdb0f3;--soft:#2b3b30;--lilac:#4d3b72;--alt:#4d3b72;--on-accent:#1b2a21}
 }
-:root[data-theme="dark"]{--paper:#1d1a22;--ink:#ece8f0;--muted:#b0a9ba;--line:#3a3544;--accent:#cdb0f3;--soft:#2a2631;--lilac:#4d3b72;--alt:#52684e;--on-accent:#1d1a22}
+:root[data-theme="dark"]{--paper:#1b261f;--ink:#e8efe6;--muted:#aebfaa;--line:#34463a;--accent:#cdb0f3;--soft:#2b3b30;--lilac:#4d3b72;--alt:#4d3b72;--on-accent:#1b2a21}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 "Newsreader",Georgia,serif}
@@ -57,6 +57,11 @@ footer{padding:2rem 0 3rem;font:400 .9rem "Public Sans",system-ui,sans-serif;col
 .mail.alt{background:var(--alt);color:var(--ink)}
 .mail:hover{opacity:.86}
 .meta{align-items:center}
+.id{display:flex;align-items:center;gap:clamp(1rem,3vw,2rem);margin-bottom:1.4rem}
+.id h1{margin:0}
+.photo{position:relative;flex:none;width:clamp(72px,15vw,160px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--lilac);display:grid;place-items:center;font:600 clamp(1.5rem,4vw,2.8rem) "Newsreader",Georgia,serif;color:var(--ink)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:480px){.id h1{font-size:2.3rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -71,7 +76,7 @@ footer{padding:2rem 0 3rem;font:400 .9rem "Public Sans",system-ui,sans-serif;col
     <path id="tp" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>
     <circle id="dot" r="4.5" fill="var(--accent)" cx="-10" cy="-10"/>
   </svg>
-  <h1>Tanmai Dhanireddy</h1>
+  <div class="id"><div class="photo"><span>TD</span><img src="profile.jpg" alt="Photo of Tanmai Dhanireddy" onerror="this.remove()"></div><h1>Tanmai Dhanireddy</h1></div>
   <p class="lede">I study how neural populations learn and adapt in complex sensory environments, using electrophysiology, behavior and computational models.</p>
   <div class="meta">
     <span>PhD student, Neuroscience Graduate Program</span>
